@@ -1,0 +1,171 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="ERationCardDBModelStoreContainer" CdmEntityContainer="ERationCardDBEntities">
+    <EntitySetMapping Name="Documents">
+      <EntityTypeMapping TypeName="ERationCardDBModel.Document">
+        <MappingFragment StoreEntitySet="Documents">
+          <ScalarProperty Name="DocumentId" ColumnName="DocumentId" />
+          <ScalarProperty Name="ApplicationId" ColumnName="ApplicationId" />
+          <ScalarProperty Name="DocumentType" ColumnName="DocumentType" />
+          <ScalarProperty Name="FileName" ColumnName="FileName" />
+          <ScalarProperty Name="FilePath" ColumnName="FilePath" />
+          <ScalarProperty Name="UploadedDate" ColumnName="UploadedDate" />
+          <ScalarProperty Name="MemberId" ColumnName="MemberId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="FamilyMembers">
+      <EntityTypeMapping TypeName="ERationCardDBModel.FamilyMember">
+        <MappingFragment StoreEntitySet="FamilyMembers">
+          <ScalarProperty Name="MemberId" ColumnName="MemberId" />
+          <ScalarProperty Name="ApplicationId" ColumnName="ApplicationId" />
+          <ScalarProperty Name="MemberName" ColumnName="MemberName" />
+          <ScalarProperty Name="Age" ColumnName="Age" />
+          <ScalarProperty Name="Relation" ColumnName="Relation" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Grains">
+      <EntityTypeMapping TypeName="ERationCardDBModel.Grain">
+        <MappingFragment StoreEntitySet="Grains">
+          <ScalarProperty Name="GrainId" ColumnName="GrainId" />
+          <ScalarProperty Name="GrainName" ColumnName="GrainName" />
+          <ScalarProperty Name="Unit" ColumnName="Unit" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="RationCardApplications">
+      <EntityTypeMapping TypeName="ERationCardDBModel.RationCardApplication">
+        <MappingFragment StoreEntitySet="RationCardApplications">
+          <ScalarProperty Name="ApplicationId" ColumnName="ApplicationId" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="CardType" ColumnName="CardType" />
+          <ScalarProperty Name="FamilyMembers" ColumnName="FamilyMembers" />
+          <ScalarProperty Name="AnnualIncome" ColumnName="AnnualIncome" />
+          <ScalarProperty Name="Address" ColumnName="Address" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="AppliedDate" ColumnName="AppliedDate" />
+          <ScalarProperty Name="Remark" ColumnName="Remark" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="RationEntitlements">
+      <EntityTypeMapping TypeName="ERationCardDBModel.RationEntitlement">
+        <MappingFragment StoreEntitySet="RationEntitlement">
+          <ScalarProperty Name="EntitlementId" ColumnName="EntitlementId" />
+          <ScalarProperty Name="ApplicationId" ColumnName="ApplicationId" />
+          <ScalarProperty Name="GrainId" ColumnName="GrainId" />
+          <ScalarProperty Name="MonthlyQuota" ColumnName="MonthlyQuota" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Users">
+      <EntityTypeMapping TypeName="ERationCardDBModel.User">
+        <MappingFragment StoreEntitySet="Users">
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="FullName" ColumnName="FullName" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />
+          <ScalarProperty Name="MobileNumber" ColumnName="MobileNumber" />
+          <ScalarProperty Name="Address" ColumnName="Address" />
+          <ScalarProperty Name="Role" ColumnName="Role" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="sp_ApplyRationCard" FunctionName="ERationCardDBModel.Store.sp_ApplyRationCard" />
+    <FunctionImportMapping FunctionImportName="sp_DeleteApplication" FunctionName="ERationCardDBModel.Store.sp_DeleteApplication" />
+    <FunctionImportMapping FunctionImportName="sp_GetAllApplications" FunctionName="ERationCardDBModel.Store.sp_GetAllApplications">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ERationCardDBModel.sp_GetAllApplications_Result">
+          <ScalarProperty Name="ApplicationId" ColumnName="ApplicationId" />
+          <ScalarProperty Name="FullName" ColumnName="FullName" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="CardType" ColumnName="CardType" />
+          <ScalarProperty Name="FamilyMembers" ColumnName="FamilyMembers" />
+          <ScalarProperty Name="AnnualIncome" ColumnName="AnnualIncome" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="AppliedDate" ColumnName="AppliedDate" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="sp_GetApplicationDetails" FunctionName="ERationCardDBModel.Store.sp_GetApplicationDetails">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ERationCardDBModel.sp_GetApplicationDetails_Result">
+          <ScalarProperty Name="ApplicationId" ColumnName="ApplicationId" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="CardType" ColumnName="CardType" />
+          <ScalarProperty Name="AnnualIncome" ColumnName="AnnualIncome" />
+          <ScalarProperty Name="Address" ColumnName="Address" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="Remark" ColumnName="Remark" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="sp_GetApplicationsByUser" FunctionName="ERationCardDBModel.Store.sp_GetApplicationsByUser">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ERationCardDBModel.sp_GetApplicationsByUser_Result">
+          <ScalarProperty Name="ApplicationId" ColumnName="ApplicationId" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="CardType" ColumnName="CardType" />
+          <ScalarProperty Name="AnnualIncome" ColumnName="AnnualIncome" />
+          <ScalarProperty Name="Address" ColumnName="Address" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="Remark" ColumnName="Remark" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="sp_GetApplicationsByUserAR" FunctionName="ERationCardDBModel.Store.sp_GetApplicationsByUserAR">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ERationCardDBModel.sp_GetApplicationsByUserAR_Result">
+          <ScalarProperty Name="ApplicationId" ColumnName="ApplicationId" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="CardType" ColumnName="CardType" />
+          <ScalarProperty Name="AnnualIncome" ColumnName="AnnualIncome" />
+          <ScalarProperty Name="Address" ColumnName="Address" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="Remark" ColumnName="Remark" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="sp_GetEntitlementByApplication" FunctionName="ERationCardDBModel.Store.sp_GetEntitlementByApplication">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ERationCardDBModel.sp_GetEntitlementByApplication_Result">
+          <ScalarProperty Name="EntitlementId" ColumnName="EntitlementId" />
+          <ScalarProperty Name="GrainName" ColumnName="GrainName" />
+          <ScalarProperty Name="Unit" ColumnName="Unit" />
+          <ScalarProperty Name="MonthlyQuota" ColumnName="MonthlyQuota" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="sp_LoginUser" FunctionName="ERationCardDBModel.Store.sp_LoginUser">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="ERationCardDBModel.sp_LoginUser_Result">
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="FullName" ColumnName="FullName" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Role" ColumnName="Role" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="sp_RegisterUser" FunctionName="ERationCardDBModel.Store.sp_RegisterUser" />
+    <FunctionImportMapping FunctionImportName="sp_UpdateApplicationStatus" FunctionName="ERationCardDBModel.Store.sp_UpdateApplicationStatus" />
+    <FunctionImportMapping FunctionImportName="sp_UpdateRationCard" FunctionName="ERationCardDBModel.Store.sp_UpdateRationCard" />
+    <EntitySetMapping Name="Notifications">
+      <EntityTypeMapping TypeName="ERationCardDBModel.Notification">
+        <MappingFragment StoreEntitySet="Notifications">
+          <ScalarProperty Name="Role" ColumnName="Role" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="IsRead" ColumnName="IsRead" />
+          <ScalarProperty Name="CardType" ColumnName="CardType" />
+          <ScalarProperty Name="ApplicationId" ColumnName="ApplicationId" />
+          <ScalarProperty Name="Message" ColumnName="Message" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

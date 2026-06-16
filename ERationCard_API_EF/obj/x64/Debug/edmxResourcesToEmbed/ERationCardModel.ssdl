@@ -1,0 +1,219 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="ERationCardDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="Documents">
+    <Key>
+      <PropertyRef Name="DocumentId" />
+    </Key>
+    <Property Name="DocumentId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ApplicationId" Type="int" />
+    <Property Name="DocumentType" Type="varchar" MaxLength="100" />
+    <Property Name="FileName" Type="varchar" MaxLength="200" />
+    <Property Name="FilePath" Type="varchar" MaxLength="300" />
+    <Property Name="UploadedDate" Type="datetime" />
+    <Property Name="MemberId" Type="int" />
+  </EntityType>
+  <EntityType Name="FamilyMembers">
+    <Key>
+      <PropertyRef Name="MemberId" />
+    </Key>
+    <Property Name="MemberId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ApplicationId" Type="int" Nullable="false" />
+    <Property Name="MemberName" Type="varchar" MaxLength="100" />
+    <Property Name="Age" Type="int" />
+    <Property Name="Relation" Type="varchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="Grains">
+    <Key>
+      <PropertyRef Name="GrainId" />
+    </Key>
+    <Property Name="GrainId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="GrainName" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="Unit" Type="varchar" MaxLength="20" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Notifications">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="UserId" Type="int" />
+    <Property Name="Message" Type="nvarchar" MaxLength="500" />
+    <Property Name="ApplicationId" Type="int" />
+    <Property Name="CardType" Type="nvarchar" MaxLength="10" />
+    <Property Name="IsRead" Type="bit" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="Role" Type="nvarchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="RationCardApplications">
+    <Key>
+      <PropertyRef Name="ApplicationId" />
+    </Key>
+    <Property Name="ApplicationId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="UserId" Type="int" Nullable="false" />
+    <Property Name="CardType" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="FamilyMembers" Type="int" Nullable="false" />
+    <Property Name="AnnualIncome" Type="decimal" Precision="12" Scale="2" />
+    <Property Name="Address" Type="varchar" MaxLength="250" />
+    <Property Name="Status" Type="varchar" MaxLength="20" />
+    <Property Name="AppliedDate" Type="datetime" />
+    <Property Name="Remark" Type="varchar" MaxLength="250" />
+  </EntityType>
+  <EntityType Name="RationEntitlement">
+    <Key>
+      <PropertyRef Name="EntitlementId" />
+    </Key>
+    <Property Name="EntitlementId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ApplicationId" Type="int" />
+    <Property Name="GrainId" Type="int" />
+    <Property Name="MonthlyQuota" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="CreatedDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Users">
+    <Key>
+      <PropertyRef Name="UserId" />
+    </Key>
+    <Property Name="UserId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="FullName" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="Email" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="PasswordHash" Type="varchar" MaxLength="255" Nullable="false" />
+    <Property Name="MobileNumber" Type="varchar" MaxLength="15" />
+    <Property Name="Address" Type="varchar" MaxLength="250" />
+    <Property Name="Role" Type="varchar" MaxLength="20" />
+    <Property Name="CreatedDate" Type="datetime" />
+  </EntityType>
+  <Association Name="FK__Documents__Appli__6E01572D">
+    <End Role="RationCardApplications" Type="Self.RationCardApplications" Multiplicity="0..1" />
+    <End Role="Documents" Type="Self.Documents" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="RationCardApplications">
+        <PropertyRef Name="ApplicationId" />
+      </Principal>
+      <Dependent Role="Documents">
+        <PropertyRef Name="ApplicationId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__RationEnt__Appli__68487DD7">
+    <End Role="RationCardApplications" Type="Self.RationCardApplications" Multiplicity="0..1" />
+    <End Role="RationEntitlement" Type="Self.RationEntitlement" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="RationCardApplications">
+        <PropertyRef Name="ApplicationId" />
+      </Principal>
+      <Dependent Role="RationEntitlement">
+        <PropertyRef Name="ApplicationId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__RationEnt__Grain__693CA210">
+    <End Role="Grains" Type="Self.Grains" Multiplicity="0..1" />
+    <End Role="RationEntitlement" Type="Self.RationEntitlement" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Grains">
+        <PropertyRef Name="GrainId" />
+      </Principal>
+      <Dependent Role="RationEntitlement">
+        <PropertyRef Name="GrainId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Application_Members">
+    <End Role="RationCardApplications" Type="Self.RationCardApplications" Multiplicity="1" />
+    <End Role="FamilyMembers" Type="Self.FamilyMembers" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="RationCardApplications">
+        <PropertyRef Name="ApplicationId" />
+      </Principal>
+      <Dependent Role="FamilyMembers">
+        <PropertyRef Name="ApplicationId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Document_Member">
+    <End Role="FamilyMembers" Type="Self.FamilyMembers" Multiplicity="0..1" />
+    <End Role="Documents" Type="Self.Documents" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="FamilyMembers">
+        <PropertyRef Name="MemberId" />
+      </Principal>
+      <Dependent Role="Documents">
+        <PropertyRef Name="MemberId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Function Name="sp_ApplyRationCard" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="UserId" Type="int" Mode="In" />
+    <Parameter Name="CardType" Type="varchar" Mode="In" />
+    <Parameter Name="FamilyMembers" Type="int" Mode="In" />
+    <Parameter Name="AnnualIncome" Type="decimal" Mode="In" />
+    <Parameter Name="Address" Type="varchar" Mode="In" />
+  </Function>
+  <Function Name="sp_DeleteApplication" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ApplicationId" Type="int" Mode="In" />
+  </Function>
+  <Function Name="sp_GetAllApplications" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+  <Function Name="sp_GetApplicationDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ApplicationId" Type="int" Mode="In" />
+  </Function>
+  <Function Name="sp_GetApplicationsByUser" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="UserId" Type="int" Mode="In" />
+  </Function>
+  <Function Name="sp_GetApplicationsByUserAR" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="UserId" Type="int" Mode="In" />
+  </Function>
+  <Function Name="sp_GetEntitlementByApplication" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ApplicationId" Type="int" Mode="In" />
+  </Function>
+  <Function Name="sp_LoginUser" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Email" Type="varchar" Mode="In" />
+    <Parameter Name="PasswordHash" Type="varchar" Mode="In" />
+  </Function>
+  <Function Name="sp_RegisterUser" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="FullName" Type="varchar" Mode="In" />
+    <Parameter Name="Email" Type="varchar" Mode="In" />
+    <Parameter Name="PasswordHash" Type="varchar" Mode="In" />
+    <Parameter Name="MobileNumber" Type="varchar" Mode="In" />
+    <Parameter Name="Address" Type="varchar" Mode="In" />
+    <Parameter Name="Role" Type="varchar" Mode="In" />
+  </Function>
+  <Function Name="sp_UpdateApplicationStatus" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ApplicationId" Type="int" Mode="In" />
+    <Parameter Name="Status" Type="varchar" Mode="In" />
+    <Parameter Name="Remark" Type="varchar" Mode="In" />
+  </Function>
+  <Function Name="sp_UpdateRationCard" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ApplicationId" Type="int" Mode="In" />
+    <Parameter Name="CardType" Type="varchar" Mode="In" />
+    <Parameter Name="FamilyMembers" Type="int" Mode="In" />
+    <Parameter Name="AnnualIncome" Type="decimal" Mode="In" />
+    <Parameter Name="Address" Type="varchar" Mode="In" />
+  </Function>
+  <EntityContainer Name="ERationCardDBModelStoreContainer">
+    <EntitySet Name="Documents" EntityType="Self.Documents" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="FamilyMembers" EntityType="Self.FamilyMembers" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Grains" EntityType="Self.Grains" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Notifications" EntityType="Self.Notifications" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="RationCardApplications" EntityType="Self.RationCardApplications" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="RationEntitlement" EntityType="Self.RationEntitlement" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Users" EntityType="Self.Users" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK__Documents__Appli__6E01572D" Association="Self.FK__Documents__Appli__6E01572D">
+      <End Role="RationCardApplications" EntitySet="RationCardApplications" />
+      <End Role="Documents" EntitySet="Documents" />
+    </AssociationSet>
+    <AssociationSet Name="FK__RationEnt__Appli__68487DD7" Association="Self.FK__RationEnt__Appli__68487DD7">
+      <End Role="RationCardApplications" EntitySet="RationCardApplications" />
+      <End Role="RationEntitlement" EntitySet="RationEntitlement" />
+    </AssociationSet>
+    <AssociationSet Name="FK__RationEnt__Grain__693CA210" Association="Self.FK__RationEnt__Grain__693CA210">
+      <End Role="Grains" EntitySet="Grains" />
+      <End Role="RationEntitlement" EntitySet="RationEntitlement" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Application_Members" Association="Self.FK_Application_Members">
+      <End Role="RationCardApplications" EntitySet="RationCardApplications" />
+      <End Role="FamilyMembers" EntitySet="FamilyMembers" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Document_Member" Association="Self.FK_Document_Member">
+      <End Role="FamilyMembers" EntitySet="FamilyMembers" />
+      <End Role="Documents" EntitySet="Documents" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

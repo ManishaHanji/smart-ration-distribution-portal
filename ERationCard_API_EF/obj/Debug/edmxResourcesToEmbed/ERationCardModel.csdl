@@ -1,0 +1,279 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="ERationCardDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="Document">
+    <Key>
+      <PropertyRef Name="DocumentId" />
+    </Key>
+    <Property Name="DocumentId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ApplicationId" Type="Int32" />
+    <Property Name="DocumentType" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="FileName" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="FilePath" Type="String" MaxLength="300" FixedLength="false" Unicode="false" />
+    <Property Name="UploadedDate" Type="DateTime" Precision="3" />
+    <Property Name="MemberId" Type="Int32" />
+    <NavigationProperty Name="RationCardApplication" Relationship="Self.FK__Documents__Appli__6E01572D" FromRole="Documents" ToRole="RationCardApplications" />
+    <NavigationProperty Name="FamilyMember" Relationship="Self.FK_Document_Member" FromRole="Documents" ToRole="FamilyMembers" />
+  </EntityType>
+  <EntityType Name="FamilyMember">
+    <Key>
+      <PropertyRef Name="MemberId" />
+    </Key>
+    <Property Name="MemberId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ApplicationId" Type="Int32" Nullable="false" />
+    <Property Name="MemberName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Age" Type="Int32" />
+    <Property Name="Relation" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="Documents" Relationship="Self.FK_Document_Member" FromRole="FamilyMembers" ToRole="Documents" />
+    <NavigationProperty Name="RationCardApplication" Relationship="Self.FK_Application_Members" FromRole="FamilyMembers" ToRole="RationCardApplications" />
+  </EntityType>
+  <EntityType Name="Grain">
+    <Key>
+      <PropertyRef Name="GrainId" />
+    </Key>
+    <Property Name="GrainId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="GrainName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Unit" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+    <NavigationProperty Name="RationEntitlements" Relationship="Self.FK__RationEnt__Grain__693CA210" FromRole="Grains" ToRole="RationEntitlement" />
+  </EntityType>
+  <EntityType Name="RationCardApplication">
+    <Key>
+      <PropertyRef Name="ApplicationId" />
+    </Key>
+    <Property Name="ApplicationId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UserId" Type="Int32" Nullable="false" />
+    <Property Name="CardType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="FamilyMembers" Type="Int32" Nullable="false" />
+    <Property Name="AnnualIncome" Type="Decimal" Precision="12" Scale="2" />
+    <Property Name="Address" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="AppliedDate" Type="DateTime" Precision="3" />
+    <Property Name="Remark" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="Documents" Relationship="Self.FK__Documents__Appli__6E01572D" FromRole="RationCardApplications" ToRole="Documents" />
+    <NavigationProperty Name="FamilyMembers1" Relationship="Self.FK_Application_Members" FromRole="RationCardApplications" ToRole="FamilyMembers" />
+    <NavigationProperty Name="RationEntitlements" Relationship="Self.FK__RationEnt__Appli__68487DD7" FromRole="RationCardApplications" ToRole="RationEntitlement" />
+  </EntityType>
+  <EntityType Name="RationEntitlement">
+    <Key>
+      <PropertyRef Name="EntitlementId" />
+    </Key>
+    <Property Name="EntitlementId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ApplicationId" Type="Int32" />
+    <Property Name="GrainId" Type="Int32" />
+    <Property Name="MonthlyQuota" Type="Decimal" Precision="10" Scale="2" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="Grain" Relationship="Self.FK__RationEnt__Grain__693CA210" FromRole="RationEntitlement" ToRole="Grains" />
+    <NavigationProperty Name="RationCardApplication" Relationship="Self.FK__RationEnt__Appli__68487DD7" FromRole="RationEntitlement" ToRole="RationCardApplications" />
+  </EntityType>
+  <EntityType Name="User">
+    <Key>
+      <PropertyRef Name="UserId" />
+    </Key>
+    <Property Name="UserId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="FullName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="PasswordHash" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="MobileNumber" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="Address" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="Role" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+  </EntityType>
+  <Association Name="FK__Documents__Appli__6E01572D">
+    <End Role="RationCardApplications" Type="Self.RationCardApplication" Multiplicity="0..1" />
+    <End Role="Documents" Type="Self.Document" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="RationCardApplications">
+        <PropertyRef Name="ApplicationId" />
+      </Principal>
+      <Dependent Role="Documents">
+        <PropertyRef Name="ApplicationId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Document_Member">
+    <End Role="FamilyMembers" Type="Self.FamilyMember" Multiplicity="0..1" />
+    <End Role="Documents" Type="Self.Document" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="FamilyMembers">
+        <PropertyRef Name="MemberId" />
+      </Principal>
+      <Dependent Role="Documents">
+        <PropertyRef Name="MemberId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Application_Members">
+    <End Role="RationCardApplications" Type="Self.RationCardApplication" Multiplicity="1" />
+    <End Role="FamilyMembers" Type="Self.FamilyMember" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="RationCardApplications">
+        <PropertyRef Name="ApplicationId" />
+      </Principal>
+      <Dependent Role="FamilyMembers">
+        <PropertyRef Name="ApplicationId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__RationEnt__Grain__693CA210">
+    <End Role="Grains" Type="Self.Grain" Multiplicity="0..1" />
+    <End Role="RationEntitlement" Type="Self.RationEntitlement" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Grains">
+        <PropertyRef Name="GrainId" />
+      </Principal>
+      <Dependent Role="RationEntitlement">
+        <PropertyRef Name="GrainId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__RationEnt__Appli__68487DD7">
+    <End Role="RationCardApplications" Type="Self.RationCardApplication" Multiplicity="0..1" />
+    <End Role="RationEntitlement" Type="Self.RationEntitlement" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="RationCardApplications">
+        <PropertyRef Name="ApplicationId" />
+      </Principal>
+      <Dependent Role="RationEntitlement">
+        <PropertyRef Name="ApplicationId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="ERationCardDBEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Documents" EntityType="Self.Document" />
+    <EntitySet Name="FamilyMembers" EntityType="Self.FamilyMember" />
+    <EntitySet Name="Grains" EntityType="Self.Grain" />
+    <EntitySet Name="RationCardApplications" EntityType="Self.RationCardApplication" />
+    <EntitySet Name="RationEntitlements" EntityType="Self.RationEntitlement" />
+    <EntitySet Name="Users" EntityType="Self.User" />
+    <AssociationSet Name="FK__Documents__Appli__6E01572D" Association="Self.FK__Documents__Appli__6E01572D">
+      <End Role="RationCardApplications" EntitySet="RationCardApplications" />
+      <End Role="Documents" EntitySet="Documents" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Document_Member" Association="Self.FK_Document_Member">
+      <End Role="FamilyMembers" EntitySet="FamilyMembers" />
+      <End Role="Documents" EntitySet="Documents" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Application_Members" Association="Self.FK_Application_Members">
+      <End Role="RationCardApplications" EntitySet="RationCardApplications" />
+      <End Role="FamilyMembers" EntitySet="FamilyMembers" />
+    </AssociationSet>
+    <AssociationSet Name="FK__RationEnt__Grain__693CA210" Association="Self.FK__RationEnt__Grain__693CA210">
+      <End Role="Grains" EntitySet="Grains" />
+      <End Role="RationEntitlement" EntitySet="RationEntitlements" />
+    </AssociationSet>
+    <AssociationSet Name="FK__RationEnt__Appli__68487DD7" Association="Self.FK__RationEnt__Appli__68487DD7">
+      <End Role="RationCardApplications" EntitySet="RationCardApplications" />
+      <End Role="RationEntitlement" EntitySet="RationEntitlements" />
+    </AssociationSet>
+    <FunctionImport Name="sp_ApplyRationCard" ReturnType="Collection(Decimal)">
+      <Parameter Name="UserId" Mode="In" Type="Int32" />
+      <Parameter Name="CardType" Mode="In" Type="String" />
+      <Parameter Name="FamilyMembers" Mode="In" Type="Int32" />
+      <Parameter Name="AnnualIncome" Mode="In" Type="Decimal" />
+      <Parameter Name="Address" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="sp_DeleteApplication" ReturnType="Collection(String)">
+      <Parameter Name="ApplicationId" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="sp_GetAllApplications" ReturnType="Collection(ERationCardDBModel.sp_GetAllApplications_Result)" />
+    <FunctionImport Name="sp_GetApplicationDetails" ReturnType="Collection(ERationCardDBModel.sp_GetApplicationDetails_Result)">
+      <Parameter Name="ApplicationId" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="sp_GetApplicationsByUser" ReturnType="Collection(ERationCardDBModel.sp_GetApplicationsByUser_Result)">
+      <Parameter Name="UserId" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="sp_GetApplicationsByUserAR" ReturnType="Collection(ERationCardDBModel.sp_GetApplicationsByUserAR_Result)">
+      <Parameter Name="UserId" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="sp_GetEntitlementByApplication" ReturnType="Collection(ERationCardDBModel.sp_GetEntitlementByApplication_Result)">
+      <Parameter Name="ApplicationId" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="sp_LoginUser" ReturnType="Collection(ERationCardDBModel.sp_LoginUser_Result)">
+      <Parameter Name="Email" Mode="In" Type="String" />
+      <Parameter Name="PasswordHash" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="sp_RegisterUser" ReturnType="Collection(String)">
+      <Parameter Name="FullName" Mode="In" Type="String" />
+      <Parameter Name="Email" Mode="In" Type="String" />
+      <Parameter Name="PasswordHash" Mode="In" Type="String" />
+      <Parameter Name="MobileNumber" Mode="In" Type="String" />
+      <Parameter Name="Address" Mode="In" Type="String" />
+      <Parameter Name="Role" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="sp_UpdateApplicationStatus" ReturnType="Collection(String)">
+      <Parameter Name="ApplicationId" Mode="In" Type="Int32" />
+      <Parameter Name="Status" Mode="In" Type="String" />
+      <Parameter Name="Remark" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="sp_UpdateRationCard">
+      <Parameter Name="ApplicationId" Mode="In" Type="Int32" />
+      <Parameter Name="CardType" Mode="In" Type="String" />
+      <Parameter Name="FamilyMembers" Mode="In" Type="Int32" />
+      <Parameter Name="AnnualIncome" Mode="In" Type="Decimal" />
+      <Parameter Name="Address" Mode="In" Type="String" />
+    </FunctionImport>
+    <EntitySet Name="Notifications" EntityType="ERationCardDBModel.Notification" />
+  </EntityContainer>
+  <ComplexType Name="sp_GetAllApplications_Result">
+    <Property Type="Int32" Name="ApplicationId" Nullable="false" />
+    <Property Type="String" Name="FullName" Nullable="false" MaxLength="100" />
+    <Property Type="String" Name="Email" Nullable="false" MaxLength="100" />
+    <Property Type="String" Name="CardType" Nullable="false" MaxLength="50" />
+    <Property Type="Int32" Name="FamilyMembers" Nullable="false" />
+    <Property Type="Decimal" Name="AnnualIncome" Nullable="true" Precision="12" Scale="2" />
+    <Property Type="String" Name="Status" Nullable="true" MaxLength="20" />
+    <Property Type="DateTime" Name="AppliedDate" Nullable="true" Precision="23" />
+  </ComplexType>
+  <ComplexType Name="sp_GetApplicationDetails_Result">
+    <Property Type="Int32" Name="ApplicationId" Nullable="false" />
+    <Property Type="Int32" Name="UserId" Nullable="false" />
+    <Property Type="String" Name="CardType" Nullable="false" MaxLength="50" />
+    <Property Type="Decimal" Name="AnnualIncome" Nullable="true" Precision="12" Scale="2" />
+    <Property Type="String" Name="Address" Nullable="true" MaxLength="250" />
+    <Property Type="String" Name="Status" Nullable="true" MaxLength="20" />
+    <Property Type="String" Name="Remark" Nullable="true" MaxLength="250" />
+  </ComplexType>
+  <ComplexType Name="sp_GetApplicationsByUser_Result">
+    <Property Type="Int32" Name="ApplicationId" Nullable="false" />
+    <Property Type="Int32" Name="UserId" Nullable="false" />
+    <Property Type="String" Name="CardType" Nullable="false" MaxLength="50" />
+    <Property Type="Decimal" Name="AnnualIncome" Nullable="true" Precision="12" Scale="2" />
+    <Property Type="String" Name="Address" Nullable="true" MaxLength="250" />
+    <Property Type="String" Name="Status" Nullable="true" MaxLength="20" />
+    <Property Type="String" Name="Remark" Nullable="true" MaxLength="250" />
+  </ComplexType>
+  <ComplexType Name="sp_GetApplicationsByUserAR_Result">
+    <Property Type="Int32" Name="ApplicationId" Nullable="false" />
+    <Property Type="Int32" Name="UserId" Nullable="false" />
+    <Property Type="String" Name="CardType" Nullable="false" MaxLength="50" />
+    <Property Type="Decimal" Name="AnnualIncome" Nullable="true" Precision="12" Scale="2" />
+    <Property Type="String" Name="Address" Nullable="true" MaxLength="250" />
+    <Property Type="String" Name="Status" Nullable="true" MaxLength="20" />
+    <Property Type="String" Name="Remark" Nullable="true" MaxLength="250" />
+  </ComplexType>
+  <ComplexType Name="sp_GetEntitlementByApplication_Result">
+    <Property Type="Int32" Name="EntitlementId" Nullable="false" />
+    <Property Type="String" Name="GrainName" Nullable="false" MaxLength="50" />
+    <Property Type="String" Name="Unit" Nullable="false" MaxLength="20" />
+    <Property Type="Decimal" Name="MonthlyQuota" Nullable="true" Precision="10" Scale="2" />
+    <Property Type="DateTime" Name="CreatedDate" Nullable="true" Precision="23" />
+  </ComplexType>
+  <ComplexType Name="sp_LoginUser_Result">
+    <Property Type="Int32" Name="UserId" Nullable="false" />
+    <Property Type="String" Name="FullName" Nullable="false" MaxLength="100" />
+    <Property Type="String" Name="Email" Nullable="false" MaxLength="100" />
+    <Property Type="String" Name="Role" Nullable="true" MaxLength="20" />
+  </ComplexType>
+  <EntityType Name="Notification">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UserId" Type="Int32" />
+    <Property Name="Message" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <Property Name="ApplicationId" Type="Int32" />
+    <Property Name="CardType" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="IsRead" Type="Boolean" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="Role" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+  </EntityType>
+</Schema>

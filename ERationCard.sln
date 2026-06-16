@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36811.4
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ERationCard_API_EF", "ERationCard_API_EF\ERationCard_API_EF.csproj", "{AFE3B4A0-0C45-426C-A771-C2BD795CE956}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{AFE3B4A0-0C45-426C-A771-C2BD795CE956}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AFE3B4A0-0C45-426C-A771-C2BD795CE956}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AFE3B4A0-0C45-426C-A771-C2BD795CE956}.Debug|x64.ActiveCfg = Debug|x64
+		{AFE3B4A0-0C45-426C-A771-C2BD795CE956}.Debug|x64.Build.0 = Debug|x64
+		{AFE3B4A0-0C45-426C-A771-C2BD795CE956}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AFE3B4A0-0C45-426C-A771-C2BD795CE956}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AFE3B4A0-0C45-426C-A771-C2BD795CE956}.Release|x64.ActiveCfg = Release|x64
+		{AFE3B4A0-0C45-426C-A771-C2BD795CE956}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {CA0560D8-9211-4058-8366-3B4156111324}
+	EndGlobalSection
+EndGlobal

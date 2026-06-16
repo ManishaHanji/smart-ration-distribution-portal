@@ -1,0 +1,166 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Major project\\Project_API_16052026_EF\\Project_C#_API_EF\\ERationCard\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{AFE3B4A0-0C45-426C-A771-C2BD795CE956}|ERationCard_API_EF\\ERationCard_API_EF.csproj|D:\\Major project\\Project_API_16052026_EF\\Project_C#_API_EF\\ERationCard\\erationcard_api_ef\\controllers\\rationcardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AFE3B4A0-0C45-426C-A771-C2BD795CE956}|ERationCard_API_EF\\ERationCard_API_EF.csproj|solutionrelative:erationcard_api_ef\\controllers\\rationcardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AFE3B4A0-0C45-426C-A771-C2BD795CE956}|ERationCard_API_EF\\ERationCard_API_EF.csproj|d:\\major project\\project_api_16052026_ef\\project_c#_api_ef\\erationcard\\erationcard_api_ef\\dal\\emailhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AFE3B4A0-0C45-426C-A771-C2BD795CE956}|ERationCard_API_EF\\ERationCard_API_EF.csproj|solutionrelative:erationcard_api_ef\\dal\\emailhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AFE3B4A0-0C45-426C-A771-C2BD795CE956}|ERationCard_API_EF\\ERationCard_API_EF.csproj|D:\\Major project\\Project_API_16052026_EF\\Project_C#_API_EF\\ERationCard\\erationcard_api_ef\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AFE3B4A0-0C45-426C-A771-C2BD795CE956}|ERationCard_API_EF\\ERationCard_API_EF.csproj|solutionrelative:erationcard_api_ef\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AFE3B4A0-0C45-426C-A771-C2BD795CE956}|ERationCard_API_EF\\ERationCard_API_EF.csproj|D:\\Major project\\Project_API_16052026_EF\\Project_C#_API_EF\\ERationCard\\erationcard_api_ef\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{AFE3B4A0-0C45-426C-A771-C2BD795CE956}|ERationCard_API_EF\\ERationCard_API_EF.csproj|solutionrelative:erationcard_api_ef\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AFE3B4A0-0C45-426C-A771-C2BD795CE956}|ERationCard_API_EF\\ERationCard_API_EF.csproj|D:\\Major project\\Project_API_16052026_EF\\Project_C#_API_EF\\ERationCard\\erationcard_api_ef\\erationcardmodel.context.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AFE3B4A0-0C45-426C-A771-C2BD795CE956}|ERationCard_API_EF\\ERationCard_API_EF.csproj|solutionrelative:erationcard_api_ef\\erationcardmodel.context.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AFE3B4A0-0C45-426C-A771-C2BD795CE956}|ERationCard_API_EF\\ERationCard_API_EF.csproj|D:\\Major project\\Project_API_16052026_EF\\Project_C#_API_EF\\ERationCard\\erationcard_api_ef\\dal\\rationcarddal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AFE3B4A0-0C45-426C-A771-C2BD795CE956}|ERationCard_API_EF\\ERationCard_API_EF.csproj|solutionrelative:erationcard_api_ef\\dal\\rationcarddal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AFE3B4A0-0C45-426C-A771-C2BD795CE956}|ERationCard_API_EF\\ERationCard_API_EF.csproj|D:\\Major project\\Project_API_16052026_EF\\Project_C#_API_EF\\ERationCard\\erationcard_api_ef\\dal\\userdal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AFE3B4A0-0C45-426C-A771-C2BD795CE956}|ERationCard_API_EF\\ERationCard_API_EF.csproj|solutionrelative:erationcard_api_ef\\dal\\userdal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AFE3B4A0-0C45-426C-A771-C2BD795CE956}|ERationCard_API_EF\\ERationCard_API_EF.csproj|D:\\Major project\\Project_API_16052026_EF\\Project_C#_API_EF\\ERationCard\\erationcard_api_ef\\models\\otpmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AFE3B4A0-0C45-426C-A771-C2BD795CE956}|ERationCard_API_EF\\ERationCard_API_EF.csproj|solutionrelative:erationcard_api_ef\\models\\otpmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AFE3B4A0-0C45-426C-A771-C2BD795CE956}|ERationCard_API_EF\\ERationCard_API_EF.csproj|D:\\Major project\\Project_API_16052026_EF\\Project_C#_API_EF\\ERationCard\\erationcard_api_ef\\erationcardmodel.edmx||{C99AEA30-8E36-4515-B76F-496F5A48A6AA}|",
+      "RelativeMoniker": "D:0:0:{AFE3B4A0-0C45-426C-A771-C2BD795CE956}|ERationCard_API_EF\\ERationCard_API_EF.csproj|solutionrelative:erationcard_api_ef\\erationcardmodel.edmx||{C99AEA30-8E36-4515-B76F-496F5A48A6AA}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "RationCardController.cs",
+              "DocumentMoniker": "D:\\Major project\\Project_API_16052026_EF\\Project_C#_API_EF\\ERationCard\\ERationCard_API_EF\\Controllers\\RationCardController.cs",
+              "RelativeDocumentMoniker": "ERationCard_API_EF\\Controllers\\RationCardController.cs",
+              "ToolTip": "D:\\Major project\\Project_API_16052026_EF\\Project_C#_API_EF\\ERationCard\\ERationCard_API_EF\\Controllers\\RationCardController.cs",
+              "RelativeToolTip": "ERationCard_API_EF\\Controllers\\RationCardController.cs",
+              "ViewState": "AgIAAGAAAAAAAAAAAAAYwAQAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T09:17:42.469Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "UserDAL.cs",
+              "DocumentMoniker": "D:\\Major project\\Project_API_16052026_EF\\Project_C#_API_EF\\ERationCard\\ERationCard_API_EF\\DAL\\UserDAL.cs",
+              "RelativeDocumentMoniker": "ERationCard_API_EF\\DAL\\UserDAL.cs",
+              "ToolTip": "D:\\Major project\\Project_API_16052026_EF\\Project_C#_API_EF\\ERationCard\\ERationCard_API_EF\\DAL\\UserDAL.cs",
+              "RelativeToolTip": "ERationCard_API_EF\\DAL\\UserDAL.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAD4AAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T09:17:43.668Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "UserController.cs",
+              "DocumentMoniker": "D:\\Major project\\Project_API_16052026_EF\\Project_C#_API_EF\\ERationCard\\ERationCard_API_EF\\Controllers\\UserController.cs",
+              "RelativeDocumentMoniker": "ERationCard_API_EF\\Controllers\\UserController.cs",
+              "ToolTip": "D:\\Major project\\Project_API_16052026_EF\\Project_C#_API_EF\\ERationCard\\ERationCard_API_EF\\Controllers\\UserController.cs",
+              "RelativeToolTip": "ERationCard_API_EF\\Controllers\\UserController.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAAAgwC8AAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T09:17:43.67Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Web.config",
+              "DocumentMoniker": "D:\\Major project\\Project_API_16052026_EF\\Project_C#_API_EF\\ERationCard\\ERationCard_API_EF\\Web.config",
+              "RelativeDocumentMoniker": "ERationCard_API_EF\\Web.config",
+              "ToolTip": "D:\\Major project\\Project_API_16052026_EF\\Project_C#_API_EF\\ERationCard\\ERationCard_API_EF\\Web.config",
+              "RelativeToolTip": "ERationCard_API_EF\\Web.config",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAwwBIAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2026-05-19T09:17:43.672Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "OtpModel.cs",
+              "DocumentMoniker": "D:\\Major project\\Project_API_16052026_EF\\Project_C#_API_EF\\ERationCard\\ERationCard_API_EF\\Models\\OtpModel.cs",
+              "RelativeDocumentMoniker": "ERationCard_API_EF\\Models\\OtpModel.cs",
+              "ToolTip": "D:\\Major project\\Project_API_16052026_EF\\Project_C#_API_EF\\ERationCard\\ERationCard_API_EF\\Models\\OtpModel.cs",
+              "RelativeToolTip": "ERationCard_API_EF\\Models\\OtpModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T09:17:43.675Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ERationCardModel.Context.cs",
+              "DocumentMoniker": "D:\\Major project\\Project_API_16052026_EF\\Project_C#_API_EF\\ERationCard\\ERationCard_API_EF\\ERationCardModel.Context.cs",
+              "RelativeDocumentMoniker": "ERationCard_API_EF\\ERationCardModel.Context.cs",
+              "ToolTip": "D:\\Major project\\Project_API_16052026_EF\\Project_C#_API_EF\\ERationCard\\ERationCard_API_EF\\ERationCardModel.Context.cs",
+              "RelativeToolTip": "ERationCard_API_EF\\ERationCardModel.Context.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T09:17:43.677Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "EmailHelper.cs",
+              "DocumentMoniker": "D:\\Major project\\Project_API_16052026_EF\\Project_C#_API_EF\\ERationCard\\ERationCard_API_EF\\DAL\\EmailHelper.cs",
+              "RelativeDocumentMoniker": "ERationCard_API_EF\\DAL\\EmailHelper.cs",
+              "ToolTip": "D:\\Major project\\Project_API_16052026_EF\\Project_C#_API_EF\\ERationCard\\ERationCard_API_EF\\DAL\\EmailHelper.cs",
+              "RelativeToolTip": "ERationCard_API_EF\\DAL\\EmailHelper.cs",
+              "ViewState": "AgIAAIgBAAAAAAAAAAAwwJcBAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T09:17:41.387Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "RationCardDAL.cs",
+              "DocumentMoniker": "D:\\Major project\\Project_API_16052026_EF\\Project_C#_API_EF\\ERationCard\\ERationCard_API_EF\\DAL\\RationCardDAL.cs",
+              "RelativeDocumentMoniker": "ERationCard_API_EF\\DAL\\RationCardDAL.cs",
+              "ToolTip": "D:\\Major project\\Project_API_16052026_EF\\Project_C#_API_EF\\ERationCard\\ERationCard_API_EF\\DAL\\RationCardDAL.cs",
+              "RelativeToolTip": "ERationCard_API_EF\\DAL\\RationCardDAL.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAAAAACIAAABPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T09:17:41.852Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ERationCardModel.edmx [Diagram1]",
+              "DocumentMoniker": "D:\\Major project\\Project_API_16052026_EF\\Project_C#_API_EF\\ERationCard\\ERationCard_API_EF\\ERationCardModel.edmx",
+              "RelativeDocumentMoniker": "ERationCard_API_EF\\ERationCardModel.edmx",
+              "ToolTip": "D:\\Avdhut_devlopment\\2026\\MCA-II-Sant-Gajanan\\Project_C#_API_EF\\ERationCard\\ERationCard_API_EF\\ERationCardModel.edmx [Diagram1]",
+              "RelativeToolTip": "..\\..\\..\\..\\Avdhut_devlopment\\2026\\MCA-II-Sant-Gajanan\\Project_C#_API_EF\\ERationCard\\ERationCard_API_EF\\ERationCardModel.edmx [Diagram1]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001116|",
+              "WhenOpened": "2026-05-19T09:17:43.679Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
